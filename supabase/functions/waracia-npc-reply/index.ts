@@ -79,7 +79,6 @@ Deno.serve(async (req: Request) => {
       .limit(1);
 
     if (recentYueng?.length) { console.log("NPC checkpoint: cooldown active"); return json({ replied: false, reason: "cooldown" }); }
-    console.log("NPC checkpoint: calling Groq", { historyCount: history.length });
 
     const history = [...posts].reverse().map((post) => ({
       role: post.author_daily_id === "ユエン" ? "assistant" : "user",
