@@ -185,7 +185,7 @@ grant execute on function public.create_reply(uuid,text) to authenticated;
 create or replace function public.report_content(p_target_type text,p_target_id uuid,p_reason text)
 returns uuid language plpgsql security definer
 set search_path = public
-as $
+as $report$
 declare report_id uuid;
 begin
   if auth.uid() is null then raise exception 'Anonymous session required'; end if;
@@ -197,7 +197,7 @@ begin
   values(p_target_type,p_target_id,auth.uid(),trim(p_reason)) returning id into report_id;
   return report_id;
 end;
-$;
+$report$;
 grant execute on function public.report_content(text,uuid,text) to authenticated;
 
 -- 初期サンプルスレッド（履歴資料として表示するサンプル。実投稿ではありません）
