@@ -25,11 +25,14 @@ Deno.serve(async (req: Request) => {
     const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const groqKey = Deno.env.get("GROQ_API_KEY");
+    console.log("NPC checkpoint: secrets", { hasUrl: !!supabaseUrl, hasAnonKey: !!anonKey, hasServiceKey: !!serviceKey, hasGroqKey: !!groqKey });
+    if (!serviceKey) return json({ error: "SUPABASE_SERVICE_ROLE_KEY が設定されていません。" }, 500);
     if (!groqKey) return json({ error: "GROQ_API_KEY が設定されていません。" }, 500);
 
     const authClient = createClient(supabaseUrl, anonKey);
     const { data: userData, error: userError } = await authClient.auth.getUser(token);
-    if (userError || !userData.user) return json({ error: "認証を確認できません。" }, 401);
+    if (userError || !userData.user) { console.log("NPC checkpoint: auth failed", userError?.message); return json({ error: "認証を確認できません。" }, 401); }
+    console.log("NPC checkpoint: auth ok", { userId: userData.user.id });
 
     const payload = await req.json();
     const threadId = String(payload.thread_id || "");
@@ -44,6 +47,7 @@ Deno.serve(async (req: Request) => {
       .eq("id", threadId)
       .maybeSingle();
 
+    console.log("NPC checkpoint: thread query", { found: !!thread, boardId: thread?.board_id, locked: thread?.is_locked, deleted: thread?.is_deleted, error: threadError?.message });
     if (threadError || !thread || thread.is_locked || thread.is_deleted) {
       return json({ replied: false, reason: "thread_unavailable" });
     }
@@ -59,9 +63,11 @@ Deno.serve(async (req: Request) => {
       .order("post_number", { ascending: false })
       .limit(20);
 
+    console.log("NPC checkpoint: posts query", { count: posts?.length || 0, error: postsError?.message, latestAuthorId: posts?.[0]?.author_id, latestPostNumber: posts?.[0]?.post_number });
     if (postsError || !posts?.length) return json({ error: "投稿履歴を取得できません。" }, 500);
     const latest = posts[0];
     if (latest.author_id !== userData.user.id) {
+      console.log("NPC checkpoint: latest author mismatch");
       return json({ replied: false, reason: "latest_post_not_from_caller" });
     }
 
@@ -74,7 +80,8 @@ Deno.serve(async (req: Request) => {
       .gte("created_at", cooldownSince)
       .limit(1);
 
-    if (recentYueng?.length) return json({ replied: false, reason: "cooldown" });
+    if (recentYueng?.length) { console.log("NPC checkpoint: cooldown active"); return json({ replied: false, reason: "cooldown" }); }
+    console.log("NPC checkpoint: calling Groq", { historyCount: history.length });
 
     const history = [...posts].reverse().map((post) => ({
       role: post.author_daily_id === "ユエン" ? "assistant" : "user",
@@ -108,6 +115,7 @@ Deno.serve(async (req: Request) => {
       }),
     });
 
+    console.log("NPC checkpoint: Groq response", { status: groqResponse.status, ok: groqResponse.ok });
     if (!groqResponse.ok) {
       const detail = await groqResponse.text();
       console.error("Groq API error:", groqResponse.status, detail.slice(0, 500));
@@ -128,9 +136,10 @@ Deno.serve(async (req: Request) => {
       return json({ error: "AIの返信を掲示板に保存できませんでした。" }, 500);
     }
 
+    console.log("NPC checkpoint: reply inserted", { postId: insertedId });
     return json({ replied: true, resident: "ユエン", post_id: insertedId });
   } catch (error) {
-    console.error("NPC function error:", error);
+    console.error("NPC function error:", error instanceof Error ? error.message : String(error));
     return json({ error: "AI住民機能で予期しないエラーが発生しました。" }, 500);
   }
 });
