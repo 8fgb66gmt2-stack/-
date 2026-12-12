@@ -153,7 +153,12 @@
     const {error}=await client.rpc("create_reply",{p_thread_id:currentThread.id,p_body:$("#reply-body").value.trim()});
     button.disabled=false;
     if(error){setMessage("返信できませんでした："+error.message,true);return;}
-    $("#reply-body").value="";$("#reply-length").textContent="0 / 5000";clearMessage();await openThread(currentThread.id);
+    $("#reply-body").value="";$("#reply-length").textContent="0 / 5000";
+    const {data:npcData,error:npcError}=await client.functions.invoke("waracia-npc-reply",{body:{thread_id:currentThread.id}});
+    if(npcError){setMessage("人間の返信は保存されました。AI住民の応答はまだ接続できていません："+npcError.message,true);}
+    else if(npcData?.replied){setMessage("ユエンが返信しました。");}
+    else {clearMessage();}
+    await openThread(currentThread.id);
   });
 
   start().catch(error=>{console.error(error);setMessage("初期化に失敗しました："+error.message,true);});
