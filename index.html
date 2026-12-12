@@ -3,42 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090d18">
-  <meta name="description" content="WARACIA — Transylvania Continent Magical Network Portal">
-  <title>WARACIA — Portal</title>
+  <meta name="theme-color" content="#f6f4fb">
+  <meta name="description" content="WARACIA — トランシルヴァニア大陸の魔導ネットワーク">
+  <title>WARACIA — 大陸のネットワーク</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
-  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="WARACIA home"><span class="brand-mark">W</span><span>WARACIA<small>MAGICAL COMMUNICATION NETWORK</small></span></a>
+    <a class="brand" href="./" aria-label="WARACIA ホーム">
+      <span class="brand-mark">W</span><span class="brand-name">waracia<span class="brand-dot">.</span><small>TRANSYLVANIA NETWORK</small></span>
+    </a>
     <button class="menu-toggle" id="menuToggle" aria-label="メニュー" aria-expanded="false">☰</button>
-    <nav id="mainNav"><a class="active" href="#services">SERVICES</a><a href="#notices">NOTICE</a><a href="#about">ABOUT</a></nav>
-    <div class="network-state"><i></i> NETWORK ONLINE</div>
+    <nav id="mainNav"><a class="active" href="#home">ホーム</a><a href="#trending">トレンド</a><a href="#services">サービス</a><a href="#notice">お知らせ</a></nav>
+    <a class="login-link" href="#services">Wphonから接続 <span>↗</span></a>
   </header>
-  <main>
-    <section class="hero">
-      <div class="eyebrow"><span></span> TRANSYLVANIA CONTINENT / PUBLIC GATEWAY</div>
-      <h1>THE NETWORK<br><em>BEYOND BORDERS.</em></h1>
-      <p class="lead">知識も、記録も、誰かの何気ない言葉も。<br>大陸を繋ぐ魔導通信網、Waraciaへようこそ。</p>
-      <div class="hero-meta"><span>WARACIA SYSTEM</span><span>EST. BY RESTIA ASHMIEL</span><span>PORTAL / 0.1</span></div>
+
+  <main id="home">
+    <section class="welcome">
+      <div class="welcome-copy">
+        <div class="welcome-kicker"><span class="pulse"></span> THE CONTINENT IS ONLINE</div>
+        <h1>おかえり、<br><span>Waracia</span>へ。</h1>
+        <p>今日も大陸のどこかで、誰かが投稿している。<br>話して、見つけて、つくって、つながろう。</p>
+        <div class="welcome-actions"><a class="primary-btn" href="#services">サービスを見に行く <span>→</span></a><span class="welcome-note">魔導回線で大陸全土に接続中</span></div>
+      </div>
+      <div class="network-art" aria-label="魔導通信網のイメージ">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="orbit-core"><span>W</span><small>WARACIA</small></div>
+        <i class="node node-a"></i><i class="node node-b"></i><i class="node node-c"></i><i class="node node-d"></i>
+        <span class="art-label label-a">LEYLINE / 01</span><span class="art-label label-b">MANA LINK</span><span class="art-label label-c">ONLINE</span>
+      </div>
     </section>
-    <section class="search-wrap" aria-label="サービス検索">
-      <span class="search-icon">⌕</span><input id="serviceSearch" type="search" placeholder="サービスを検索..." autocomplete="off"><kbd>SEARCH</kbd>
+
+    <section class="quick-strip" aria-label="ネットワーク情報">
+      <div><span class="strip-icon">✳</span><span><b>WARACIA NETWORK</b><small>魔導通信網 稼働中</small></span></div>
+      <div><span class="strip-icon">⌁</span><span><b>CONTINENT WIDE</b><small>トランシルヴァニア大陸全域</small></span></div>
+      <div><span class="strip-icon">◈</span><span><b>WPHON / WDESK</b><small>端末からいつでもアクセス</small></span></div>
     </section>
-    <section class="section" id="services">
-      <div class="section-heading"><div><div class="eyebrow">01 / ACCESS POINTS</div><h2>Services <span>サービス一覧</span></h2></div><p>選択したサービスへアクセス</p></div>
+
+    <section class="content-section" id="trending">
+      <div class="section-title"><div><span class="eyebrow">PEOPLE ARE TALKING ABOUT</span><h2>いま、話題のタグ。</h2></div><span class="section-aside">TRENDING <i>↗</i></span></div>
+      <div class="trend-grid" id="trendGrid">
+        <a class="trend-card trend-feature" href="#feed"><span class="trend-rank">01　HOT</span><b>#魔法学院あるある</b><small>今日も課題が終わらない。</small><span class="trend-arrow">↗</span></a>
+        <a class="trend-card" href="#feed"><span class="trend-rank">02　話題</span><b>#今日の創作</b><small>作品を見せて！</small><span class="trend-arrow">↗</span></a>
+        <a class="trend-card" href="#feed"><span class="trend-rank">03　急上昇</span><b>#魔法生物かわいい</b><small>みんなの相棒自慢</small><span class="trend-arrow">↗</span></a>
+        <a class="trend-card" href="#feed"><span class="trend-rank">04　人気</span><b>#推しの新作</b><small>新着情報をチェック</small><span class="trend-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="content-section feed-section" id="feed">
+      <div class="section-title"><div><span class="eyebrow">FROM THE NETWORK</span><h2>大陸のタイムライン。</h2></div><span class="section-aside">SAMPLE POSTS</span></div>
+      <div class="feed-layout">
+        <div class="post-list" id="postList" aria-live="polite">
+          <article class="post"><div class="post-head"><span class="avatar avatar-lilac">✦</span><div><b>mimi_owl</b><small>@mimi_owl · POST</small></div><span class="post-more">•••</span></div><p>魔法陣の課題、やっと終わった〜〜！！！！！ これで週末は推しの配信をリアタイできる……！</p><div class="post-tags">#魔法学院あるある　#課題おわった</div><div class="post-actions"><span>♡ 248</span><span>↻ 32</span><span>▢ 18</span></div></article>
+          <article class="post"><div class="post-head"><span class="avatar avatar-peach">☾</span><div><b>nocturne_17</b><small>@nocturne_17 · POST</small></div><span class="post-more">•••</span></div><p>新しい魔力インク買った！光にかざすと青から紫に変わるの天才すぎる。あとで試し書き載せます。</p><div class="post-tags">#文具沼　#今日の創作</div><div class="post-actions"><span>♡ 1.2k</span><span>↻ 106</span><span>▢ 43</span></div></article>
+          <article class="post"><div class="post-head"><span class="avatar avatar-mint">☘</span><div><b>moss_and_moon</b><small>@moss_and_moon · POST</small></div><span class="post-more">•••</span></div><p>うちの使い魔、配信中だけ絶対カメラの前に座る。主役の座を奪いに来てる。</p><div class="post-tags">#魔法生物かわいい</div><div class="post-actions"><span>♡ 3.8k</span><span>↻ 521</span><span>▢ 97</span></div></article>
+        </div>
+        <aside class="side-column">
+          <div class="side-card live-card"><div class="side-card-head"><span class="live-dot"></span> LIVE NOW <span class="tiny-count">配信中</span></div><div class="live-thumb"><span>✧</span><b>深夜の魔法陣お絵描き雑談</b><small>LIVE PREVIEW</small></div><b>atelier_rin</b><p>作業しながらゆるくおしゃべり！</p><div class="viewer-count">◉ 1,284 人が視聴中</div></div>
+          <div class="side-card"><span class="eyebrow">PICK UP</span><h3>創作の時間。</h3><p>イラスト、小説、音楽、映像。大陸のクリエイターの作品に出会おう。</p><a href="#services" class="text-link">GALLERYを見る →</a></div>
+          <div class="side-card mini-note"><span class="eyebrow">A LITTLE REMINDER</span><p>あなたの好きなものを、<br>あなたの言葉で。</p></div>
+        </aside>
+      </div>
+      <p class="demo-note">※タイムライン・配信表示はPORTALのデザイン確認用サンプルです。実際の投稿・配信機能ではありません。</p>
+    </section>
+
+    <section class="content-section services-section" id="services">
+      <div class="section-title"><div><span class="eyebrow">YOUR INTERNET, YOUR WORLD</span><h2>好きな場所へ、どうぞ。</h2><p class="section-description">Waraciaのサービスにアクセス。</p></div><span class="section-aside">ALL SERVICES</span></div>
+      <label class="search-wrap"><span>⌕</span><input id="serviceSearch" type="search" placeholder="サービスを検索..." autocomplete="off"><kbd>SEARCH</kbd></label>
       <div class="service-grid" id="serviceGrid" aria-live="polite"></div>
-      <p class="empty-state" id="emptyState" hidden>該当するサービスが見つかりません。</p>
+      <p class="empty-state" id="emptyState" hidden>見つからなかったよ。別の言葉で探してみて。</p>
     </section>
-    <section class="section notices" id="notices">
-      <div class="section-heading"><div><div class="eyebrow">02 / SYSTEM BULLETIN</div><h2>Notice <span>お知らせ</span></h2></div><span class="live-label">LATEST UPDATE</span></div>
-      <div id="noticeList" class="notice-list"></div>
+
+    <section class="notice-band" id="notice">
+      <div><span class="eyebrow">NETWORK NEWS</span><h2>お知らせ</h2></div>
+      <div id="noticeList" class="notice-list"><p>PORTALデザインリニューアル。</p></div>
+      <a href="#home" class="back-top">TOPへ ↑</a>
     </section>
-    <section class="about" id="about"><div class="about-symbol">✧</div><div><div class="eyebrow">03 / ABOUT WARACIA</div><h2>A quiet harbor<br>of knowledge.</h2><p>Waraciaは、トランシルヴァニア大陸を横断する魔導通信網。<br>人々の知識、創作、日々の営みを繋ぎ、記録するために存在する。</p></div></section>
   </main>
-  <footer><a class="brand footer-brand" href="./"><span class="brand-mark">W</span><span>WARACIA<small>MAGICAL COMMUNICATION NETWORK</small></span></a><span>© WARACIA NETWORK PROJECT</span><span>PORTAL BUILD 0.1.0</span></footer>
+
+  <footer><a class="brand footer-brand" href="./"><span class="brand-mark">W</span><span class="brand-name">waracia<span class="brand-dot">.</span><small>TRANSYLVANIA NETWORK</small></span></a><span>Made for everyone on the continent.</span><span>PORTAL / 0.2.0</span></footer>
 </body>
 </html>
