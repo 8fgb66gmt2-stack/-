@@ -23,10 +23,8 @@ Deno.serve(async (req: Request) => {
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const groqKey = Deno.env.get("GROQ_API_KEY");
-    console.log("NPC checkpoint: secrets", { hasUrl: !!supabaseUrl, hasAnonKey: !!anonKey, hasServiceKey: !!serviceKey, hasGroqKey: !!groqKey });
-    if (!serviceKey) return json({ error: "SUPABASE_SERVICE_ROLE_KEY が設定されていません。" }, 500);
+    console.log("NPC checkpoint: secrets", { hasUrl: !!supabaseUrl, hasAnonKey: !!anonKey, hasGroqKey: !!groqKey });
     if (!groqKey) return json({ error: "GROQ_API_KEY が設定されていません。" }, 500);
 
     const authClient = createClient(supabaseUrl, anonKey);
@@ -40,7 +38,7 @@ Deno.serve(async (req: Request) => {
       return json({ error: "スレッドIDが不正です。" }, 400);
     }
 
-    const admin = createClient(supabaseUrl, serviceKey);
+    const userDb = createClient(supabaseUrl, anonKey, { global: { headers: { Authorization: `Bearer ${token}` } } });
     const { data: thread, error: threadError } = await admin
       .from("threads")
       .select("id, board_id, is_locked, is_deleted")
@@ -126,7 +124,7 @@ Deno.serve(async (req: Request) => {
     const reply = String(completion.choices?.[0]?.message?.content || "").trim();
     if (!reply || reply.length > 1500) return json({ error: "AIの返信が空、または長すぎます。" }, 502);
 
-    const { data: insertedId, error: insertError } = await admin.rpc("create_npc_reply", {
+    const { data: insertedId, error: insertError } = await userDb.rpc("create_npc_reply", {
       p_thread_id: threadId,
       p_body: reply,
       p_resident_name: "ユエン",
