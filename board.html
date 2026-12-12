@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e3547">
+  <meta name="description" content="WARACIA BOARD — トランシルヴァニア大陸の匿名掲示板ネットワーク">
+  <title>WARACIA BOARD — 大陸匿名掲示板ネットワーク</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/board.css">
+  <script src="assets/js/board-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/board.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="statusline">
+      <span><i class="pulse"></i> WARACIA // 魔導回路網 接続状態 <b id="connection-status">接続設定待ち</b></span>
+      <span class="daily">本日の匿名ID：<strong id="daily-id">---</strong></span>
+    </div>
+    <div class="navline">
+      <a class="brand" href="./"><span class="brand-mark">W</span><span><b>WARACIA BOARD</b><small>CONTINENTAL ANONYMOUS BBS</small></span></a>
+      <a class="portal-link" href="./">WARACIA PORTAL ↗</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">THE CONTINENTAL BOARD NETWORK</p>
+        <h1>大陸の声が、ここに集まる。</h1>
+        <p>皇族も、学院生も、研究者も、街角の住民も。身分や肩書きを越えて語り合う、トランシルヴァニア大陸の匿名掲示板。</p>
+      </div>
+      <div class="intro-stats"><span><b id="board-count">09</b><small>BOARDS</small></span><span><b id="thread-total">—</b><small>THREADS</small></span></div>
+    </section>
+
+    <div id="setup-warning" class="notice warning" role="status">
+      <b>バックエンド接続設定が必要です。</b>
+      <span>Supabaseプロジェクトを接続すると、投稿・返信が大陸全体で共有されます。設定手順は supabase/README.md を確認してください。</span>
+    </div>
+    <div id="global-message" class="notice" role="status" hidden></div>
+
+    <section class="board-section">
+      <div class="section-heading"><div><p class="eyebrow">01 / BOARDS</p><h2>掲示板</h2></div><span class="muted">板を選択してスレッドを絞り込む</span></div>
+      <div id="board-grid" class="board-grid"></div>
+    </section>
+
+    <section id="thread-list-section" class="panel">
+      <div class="section-heading list-heading"><div><p class="eyebrow">02 / THREADS</p><h2 id="list-title">すべてのスレッド</h2></div>
+        <button id="new-thread-open" class="button primary">＋ スレッドを立てる</button>
+      </div>
+      <div class="toolbar">
+        <input id="search-input" type="search" placeholder="タイトル・本文・板名を検索" aria-label="スレッド検索">
+        <select id="sort-select" aria-label="並び替え"><option value="recent">更新が新しい順</option><option value="popular">返信が多い順</option><option value="created">作成が新しい順</option></select>
+      </div>
+      <div id="thread-list" class="thread-list"><p class="empty">掲示板を読み込んでいます。</p></div>
+      <button id="load-more" class="button secondary full" hidden>さらに読み込む</button>
+    </section>
+
+    <section id="thread-view" class="panel" hidden>
+      <div class="thread-topline"><button id="back-to-list" class="text-button">← スレッド一覧へ戻る</button><span id="thread-board-label" class="tag"></span></div>
+      <div class="thread-header">
+        <div class="meta"><span id="thread-id"></span><span id="thread-created"></span><span id="thread-replies"></span></div>
+        <h2 id="thread-title"></h2>
+        <p id="thread-summary"></p>
+      </div>
+      <div id="post-list" class="post-list"></div>
+      <form id="reply-form" class="composer">
+        <div class="composer-title"><h3>このスレッドに返信</h3><span>匿名IDで投稿</span></div>
+        <textarea id="reply-body" maxlength="5000" rows="4" placeholder="本文を入力してください。個人情報や危険な術式の公開は避けてください。" required></textarea>
+        <div class="composer-footer"><span id="reply-length">0 / 5000</span><button class="button primary" type="submit">返信する</button></div>
+      </form>
+    </section>
+
+    <section id="new-thread-modal" class="modal" hidden aria-labelledby="new-thread-title">
+      <form id="new-thread-form" class="modal-card">
+        <div class="modal-heading"><div><p class="eyebrow">NEW THREAD</p><h2 id="new-thread-title">スレッドを立てる</h2></div><button type="button" id="new-thread-close" class="close-button" aria-label="閉じる">×</button></div>
+        <label>投稿する板<select id="new-board-id" required></select></label>
+        <label>スレッドタイトル<input id="new-thread-title-input" maxlength="120" required placeholder="スレッドのタイトル"></label>
+        <label>本文<textarea id="new-thread-body" maxlength="5000" rows="6" required placeholder="最初の投稿を書き込んでください。"></textarea></label>
+        <p class="form-note">投稿は公開され、他の利用者も閲覧できます。投稿後の編集・削除機能は現在未実装です。</p>
+        <div class="modal-actions"><button type="button" id="new-thread-cancel" class="button secondary">キャンセル</button><button class="button primary" type="submit">スレッドを作成</button></div>
+      </form>
+    </section>
+  </main>
+
+  <footer><b>WARACIA BOARD</b><span>運営：Waracia財団 / 技術顧問：Restia Ashmiel</span><span>匿名性と安全性は、利用者全員の協力によって守られます。</span></footer>
+</body>
+</html>
