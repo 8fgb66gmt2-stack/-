@@ -15,6 +15,7 @@
   ];
   let client = null, selectedBoard = "all", currentThread = null, threads = [], offset = 0;
   const PAGE_SIZE = 30;
+  let refreshChannel = null;
   const setMessage = (message, warning = false) => {
     const el = $("#global-message"); el.textContent = message; el.className = warning ? "notice warning" : "notice"; el.hidden = false;
   };
@@ -80,17 +81,29 @@
     $("#thread-created").textContent="開設 "+safeDate(thread.created_at);
     $("#thread-replies").textContent="全 "+thread.reply_count+" レス";
     $("#thread-title").textContent=thread.title;$("#thread-summary").textContent=thread.summary||"";
+    $("#report-thread").onclick=()=>reportContent("thread",thread.id);
     const list=$("#post-list");list.replaceChildren();
     posts.forEach(post=>{
       const card=el("article","post"),head=el("div","post-head");
       head.append(el("span","",String(post.post_number)+"　名無しの大陸民　"+post.author_daily_id),el("time","",safeDate(post.created_at)));
-      card.append(head,el("p","post-body",post.body));list.append(card);
+      card.append(head,el("p","post-body",post.body));
+      const report=el("button","text-button","このレスを通報");report.type="button";report.addEventListener("click",()=>reportContent("post",post.id));card.append(report);list.append(card);
     });
     history.replaceState(null,"","?thread="+encodeURIComponent(id));
     window.scrollTo({top:0,behavior:"smooth"});
     $("#reply-form").querySelector("button").disabled=thread.is_locked;
     $("#reply-body").disabled=thread.is_locked;
     if(thread.is_locked)$("#reply-body").placeholder="このスレッドはロックされています。";
+  }
+
+  async function reportContent(type,id){
+    if(!client)return;
+    const reason=window.prompt("通報理由を入力してください（3〜1000文字）。個人情報の記載は避けてください。");
+    if(reason===null)return;
+    if(reason.trim().length<3||reason.trim().length>1000){setMessage("通報理由は3〜1000文字で入力してください。",true);return;}
+    const {error}=await client.rpc("report_content",{p_target_type:type,p_target_id:id,p_reason:reason.trim()});
+    if(error){setMessage("通報を送信できませんでした："+error.message,true);return;}
+    setMessage("通報を受け付けました。財団の確認対象として記録されました。");
   }
 
   function backToList(){
@@ -110,6 +123,9 @@
     $("#connection-status").textContent="接続安定";
     $("#setup-warning").hidden=true;
     await loadThreads(true);
+    if(client.channel){
+      refreshChannel=client.channel("waracia-board-updates").on("postgres_changes",{event:"*",schema:"public",table:"threads"},()=>loadThreads(true)).on("postgres_changes",{event:"INSERT",schema:"public",table:"posts"},()=>{if(currentThread)openThread(currentThread.id);else loadThreads(true);}).subscribe();
+    }
     const requested=new URLSearchParams(location.search).get("thread");if(requested)await openThread(requested);
   }
 
