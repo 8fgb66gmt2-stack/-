@@ -39,7 +39,7 @@ Deno.serve(async (req: Request) => {
     }
 
     const userDb = createClient(supabaseUrl, anonKey, { global: { headers: { Authorization: `Bearer ${token}` } } });
-    const { data: thread, error: threadError } = await admin
+    const { data: thread, error: threadError } = await userDb
       .from("threads")
       .select("id, board_id, is_locked, is_deleted")
       .eq("id", threadId)
@@ -53,7 +53,7 @@ Deno.serve(async (req: Request) => {
       return json({ replied: false, reason: "no_resident_for_this_board" });
     }
 
-    const { data: posts, error: postsError } = await admin
+    const { data: posts, error: postsError } = await userDb
       .from("posts")
       .select("post_number, author_id, author_daily_id, body, created_at")
       .eq("thread_id", threadId)
@@ -70,7 +70,7 @@ Deno.serve(async (req: Request) => {
     }
 
     const cooldownSince = new Date(Date.now() - 5 * 60 * 1000).toISOString();
-    const { data: recentYueng } = await admin
+    const { data: recentYueng } = await userDb
       .from("posts")
       .select("id")
       .eq("thread_id", threadId)
