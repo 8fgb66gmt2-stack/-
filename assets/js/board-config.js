@@ -3,6 +3,6 @@
 // ここに置いてよいのは Project URL と publishable/anon key のみです。
 // service_role key は絶対に公開リポジトリへ置かないでください。
 window.WARACIA_SUPABASE_CONFIG = {
-  url: "YOUR_SUPABASE_PROJECT_URL",
-  anonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  url: "https://pspipoimhrmllyevpaoq.supabase.co",
+  anonKey: "sb_publishable_UiCe0l0emvw1GS6YANBejQ_5VE6SDoC"
 };
