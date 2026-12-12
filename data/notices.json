@@ -1,4 +1,12 @@
 [
-  {"date":"2026.12.12","category":"SYSTEM","title":"WARACIA PORTAL — 初期公開準備版"},
-  {"date":"2026.12.12","category":"NOTICE","title":"各サービスは順次開発・公開予定です。"}
+  {
+    "date": "2026.12.12",
+    "category": "UPDATE",
+    "title": "WARACIA PORTALをリニューアルしました。"
+  },
+  {
+    "date": "2026.12.12",
+    "category": "DEV",
+    "title": "各サービスは順次開発中です。タイムライン・配信表示は現在サンプルです。"
+  }
 ]
