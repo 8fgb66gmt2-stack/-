@@ -69,3 +69,31 @@ footer{background:#090707;border-top-color:#49302b;color:#a88a63}
 .footer-brand .brand-name{color:#f3e9df}
 footer .brand-mark{background:linear-gradient(145deg,#8e1826,#4b0d16)}
 @media(max-width:600px){.topbar nav{background:#100a0b;border-bottom-color:#49302b}.topbar nav a{color:#e5d5c8}}
+
+/* SERVICE DIRECTORY / DETAIL */
+.service-card{align-items:flex-start}
+.service-meta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex-shrink:0}
+.service-status{font-size:8px;color:#d6ad5c;border:1px solid #765332;border-radius:20px;padding:4px 7px;white-space:nowrap}
+.service-card .service-arrow{margin:0}
+.service-page .topbar{justify-content:space-between}
+.service-detail-main{max-width:900px;min-height:calc(100vh - 150px);margin:0 auto;padding:48px 24px 80px}
+.back-link{display:inline-block;color:#d6ad5c;font-size:11px;margin-bottom:25px}
+.service-detail{position:relative;background:#140d0e;border:1px solid #624326;border-radius:18px;padding:clamp(25px,5vw,54px);box-shadow:0 20px 60px #0006;overflow:hidden}
+.service-detail:before{content:"";position:absolute;right:-90px;top:-120px;width:300px;height:300px;border:1px solid #8c672c55;border-radius:50%;box-shadow:0 0 0 35px #8c672c0c,0 0 0 70px #8c672c08;pointer-events:none}
+.service-detail-kicker{font:10px var(--mono);letter-spacing:.12em;color:#d6ad5c}
+.service-detail-icon{width:66px;height:66px;display:grid;place-items:center;margin:27px 0 18px;border:1px solid #9b713a;border-radius:18px;background:#321319;color:#e4c078;font-size:30px}
+.service-detail-status{display:inline-block;border:1px solid #765332;border-radius:30px;padding:5px 10px;color:#d6ad5c;font-size:9px}
+.service-detail h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.055em;margin:17px 0 9px;color:#f3e9df}
+.service-detail-subtitle{font-size:16px;font-weight:700;color:#e4c078;margin:0 0 17px}
+.service-detail-description{max-width:650px;color:#c2aaa0;font-size:13px;line-height:2}
+.service-detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.service-detail-meta span{font-size:10px;color:#e6d3bc;background:#291414;border:1px solid #49302b;border-radius:30px;padding:7px 12px}
+.service-detail-features{border-top:1px solid #49302b;margin-top:38px;padding-top:28px}
+.service-detail-features h2{font-size:19px;margin:9px 0 17px}
+.service-detail-features ul{padding-left:1.2em;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 25px}
+.service-detail-features li{font-size:12px;color:#c2aaa0;line-height:1.7;padding-left:4px}
+.service-detail-features li::marker{color:#d6ad5c}
+.service-development-note{margin-top:32px;padding:19px 20px;background:#211113;border:1px solid #49302b;border-radius:11px}
+.service-development-note p{font-size:11px;line-height:1.9;color:#bda99d;margin:9px 0 0}
+.service-back-button{display:inline-block;margin-top:26px}
+@media(max-width:600px){.service-meta{gap:6px}.service-status{font-size:7px;padding:4px 6px}.service-detail-main{padding:30px 17px 55px}.service-detail{padding:24px 20px}.service-detail-features ul{grid-template-columns:1fr}.service-detail-icon{margin-top:20px}}
