@@ -114,7 +114,9 @@ set search_path = public
 as $$
 declare recent_count integer;
 begin
-  if auth.uid() is null then raise exception 'Anonymous session required'; end if;
+  -- SQL Editor からの初期データ投入では auth.uid() が null になるため、ここでは制限を適用しない。
+  -- アプリからの投稿は create_thread / create_reply が auth.uid() を必須としている。
+  if auth.uid() is null then return new; end if;
   select count(*) into recent_count from public.posts
   where author_id=auth.uid() and created_at > now()-interval '1 minute';
   if recent_count >= 8 then raise exception '投稿が多すぎます。少し待ってから再試行してください。'; end if;
