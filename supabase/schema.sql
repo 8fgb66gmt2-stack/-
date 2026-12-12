@@ -1,6 +1,7 @@
 -- WARACIA BOARD / Supabase schema
 -- Supabase SQL Editor でこのファイル全体を実行してください。
 -- 事前に Authentication > Providers で Anonymous Sign-Ins を有効化します。
+create schema if not exists extensions;
 create extension if not exists pgcrypto with schema extensions;
 
 create table if not exists public.boards (
@@ -181,6 +182,24 @@ grant execute on function public.get_daily_id() to authenticated;
 grant execute on function public.create_thread(text,text,text) to authenticated;
 grant execute on function public.create_reply(uuid,text) to authenticated;
 
+create or replace function public.report_content(p_target_type text,p_target_id uuid,p_reason text)
+returns uuid language plpgsql security definer
+set search_path = public
+as $
+declare report_id uuid;
+begin
+  if auth.uid() is null then raise exception 'Anonymous session required'; end if;
+  if p_target_type not in ('thread','post') then raise exception '通報対象が不正です'; end if;
+  if char_length(trim(p_reason)) not between 3 and 1000 then raise exception '通報理由は3〜1000文字で入力してください'; end if;
+  if p_target_type='thread' and not exists(select 1 from public.threads where id=p_target_id) then raise exception 'スレッドが見つかりません'; end if;
+  if p_target_type='post' and not exists(select 1 from public.posts where id=p_target_id) then raise exception '投稿が見つかりません'; end if;
+  insert into public.reports(target_type,target_id,reporter_id,reason)
+  values(p_target_type,p_target_id,auth.uid(),trim(p_reason)) returning id into report_id;
+  return report_id;
+end;
+$;
+grant execute on function public.report_content(text,uuid,text) to authenticated;
+
 -- 初期サンプルスレッド（履歴資料として表示するサンプル。実投稿ではありません）
 do $$
 declare t uuid;
@@ -194,6 +213,16 @@ begin
     (t,2,'ARCHIVE','創世の女神と結婚した死神が、女神の火刑を経て封印される――という流れ、悲劇性が極まってる。'),
     (t,3,'ARCHIVE','告げられた絶望の予言、その運命。嗚呼、されど当方は我が愛しい女神を――'),
     (t,4,'ARCHIVE','そんな事ないだろ！！ どう見たって死神だろ！！ 我と結婚したとされる女神と幸せに暮らしてそうだろ！！ 愛した女神は火刑に処されてそうだろ！！ もう我は！！ ___会えないだろ！！！！'),
-    (t,5,'ARCHIVE','もう我は！！ ___試験勉強が終わらないだろ！！！！');
+    (t,5,'ARCHIVE','もう我は！！ ___試験勉強が終わらないだろ！！！！'),
+    (t,6,'ARCHIVE','待て、今の一文だけ切り取ると完全に別の意味になるぞ。'),
+    (t,7,'ARCHIVE','もう我は！！ ___明日の講義に出たくないだろ！！！！'),
+    (t,8,'ARCHIVE','………愉しそうな事をしているね、おまえたち。'),
+    (t,9,'ARCHIVE','…………え？'),
+    (t,10,'ARCHIVE','待って待って待って'),
+    (t,11,'ARCHIVE','本人確認を求めるべきか、まず敬意を払うべきか'),
+    (t,12,'ARCHIVE','おまえら全員、今すぐ姿勢を正せ'),
+    (t,13,'ARCHIVE','例の構文の発祥スレに本人が来ることある？？？？'),
+    (t,14,'ARCHIVE','ユエン様、あの投稿は決して悪意があったわけではなく……'),
+    (t,15,'ARCHIVE','弁明するな！！！！ 余計に面白くなる！！！！');
   end if;
 end $$;
