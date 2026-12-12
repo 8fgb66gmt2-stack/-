@@ -1,8 +1,80 @@
 [
-  {"code":"01 / SOCIAL","name":"WARACIA POST","description":"短文投稿・タイムライン・リアルタイム交流","icon":"✧","href":"#services"},
-  {"code":"02 / STREAM","name":"WARACIA LIVE","description":"ライブ配信とリアルタイムコメント","icon":"◉","href":"#services"},
-  {"code":"03 / VIDEO","name":"WARACIA TUBE","description":"動画・音楽の投稿と視聴","icon":"▷","href":"#services"},
-  {"code":"04 / COMMUNITY","name":"WARACIA BOARD","description":"匿名掲示板・スレッドコミュニティ","icon":"⌘","href":"#services"},
-  {"code":"05 / CREATIVE","name":"WARACIA GALLERY","description":"イラスト・小説・漫画・ファンワーク","icon":"❖","href":"#services"},
-  {"code":"06 / ARCHIVE","name":"WARACIA ENCYCLOPEDIA","description":"大陸の歴史・学術資料・知識のアーカイブ","icon":"⌑","href":"#services"}
+  {
+    "id": "post",
+    "code": "01 / SOCIAL",
+    "name": "WARACIA POST",
+    "subtitle": "大陸の声が集まる場所。",
+    "description": "短文投稿を中心に、日々の出来事、考え、好きなものを共有するソーシャルネットワーク。",
+    "icon": "✧",
+    "type": "短文SNS",
+    "inspiration": "Twitter型",
+    "status": "開発予定",
+    "features": ["短文・画像付き投稿", "フォローとタイムライン", "いいね・返信・リポスト", "ハッシュタグとトレンド"],
+    "href": "service.html?id=post"
+  },
+  {
+    "id": "live",
+    "code": "02 / LIVE",
+    "name": "WARACIA LIVE",
+    "subtitle": "同じ瞬間を、みんなで楽しむ。",
+    "description": "動画に流れる弾幕コメントと、視聴者同士のリアルタイムな一体感を楽しむ動画サービス。",
+    "icon": "◉",
+    "type": "コメント動画",
+    "inspiration": "ニコニコ動画型",
+    "status": "開発予定",
+    "features": ["動画上を流れる弾幕コメント", "コメント投稿・共有", "タグ・ランキング", "視聴者参加型の企画"],
+    "href": "service.html?id=live"
+  },
+  {
+    "id": "tube",
+    "code": "03 / VIDEO",
+    "name": "WARACIA TUBE",
+    "subtitle": "映像で、大陸とつながる。",
+    "description": "動画投稿・視聴を中心に、チャンネルや配信を通じてクリエイターと視聴者をつなぐサービス。",
+    "icon": "▷",
+    "type": "動画共有",
+    "inspiration": "YouTube型",
+    "status": "開発予定",
+    "features": ["動画の投稿・視聴", "チャンネルと登録", "ライブ配信", "再生リスト・評価・コメント"],
+    "href": "service.html?id=tube"
+  },
+  {
+    "id": "board",
+    "code": "04 / COMMUNITY",
+    "name": "WARACIA BOARD",
+    "subtitle": "語りたいことを、語りたいだけ。",
+    "description": "話題ごとの板やスレッドで、大陸の人々が自由に情報交換できる匿名掲示板。",
+    "icon": "⌘",
+    "type": "匿名掲示板",
+    "inspiration": "2ちゃんねる型",
+    "status": "開発予定",
+    "features": ["カテゴリ別の掲示板", "スレッド作成・返信", "匿名での書き込み", "検索・人気スレッド"],
+    "href": "service.html?id=board"
+  },
+  {
+    "id": "gallery",
+    "code": "05 / CREATIVE",
+    "name": "WARACIA GALLERY",
+    "subtitle": "あなたの創作が、誰かの宝物になる。",
+    "description": "イラスト・小説・漫画など、大陸のクリエイターによる作品を投稿・閲覧できる創作プラットフォーム。",
+    "icon": "❖",
+    "type": "創作投稿",
+    "inspiration": "pixiv型",
+    "status": "開発予定",
+    "features": ["イラスト・小説・漫画の投稿", "作品ブックマーク", "作者フォロー", "タグ・検索・ランキング"],
+    "href": "service.html?id=gallery"
+  },
+  {
+    "id": "encyclopedia",
+    "code": "06 / ARCHIVE",
+    "name": "WARACIA ENCYCLOPEDIA",
+    "subtitle": "大陸の知識を、未来へ遺す。",
+    "description": "トランシルヴァニア大陸の人物・地名・歴史・文化・用語を集積する大百科・知識アーカイブ。",
+    "icon": "⌑",
+    "type": "大百科・資料庫",
+    "inspiration": "百科事典型",
+    "status": "開発予定",
+    "features": ["人物・地名・用語の記事", "歴史・文化・学術資料", "記事間リンク", "検索・関連項目"],
+    "href": "service.html?id=encyclopedia"
+  }
 ]
