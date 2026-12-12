@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="WARACIA — Transylvania Continent Magical Network Portal">
+  <title>WARACIA — Portal</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="WARACIA home"><span class="brand-mark">W</span><span>WARACIA<small>MAGICAL COMMUNICATION NETWORK</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="メニュー" aria-expanded="false">☰</button>
+    <nav id="mainNav"><a class="active" href="#services">SERVICES</a><a href="#notices">NOTICE</a><a href="#about">ABOUT</a></nav>
+    <div class="network-state"><i></i> NETWORK ONLINE</div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> TRANSYLVANIA CONTINENT / PUBLIC GATEWAY</div>
+      <h1>THE NETWORK<br><em>BEYOND BORDERS.</em></h1>
+      <p class="lead">知識も、記録も、誰かの何気ない言葉も。<br>大陸を繋ぐ魔導通信網、Waraciaへようこそ。</p>
+      <div class="hero-meta"><span>WARACIA SYSTEM</span><span>EST. BY RESTIA ASHMIEL</span><span>PORTAL / 0.1</span></div>
+    </section>
+    <section class="search-wrap" aria-label="サービス検索">
+      <span class="search-icon">⌕</span><input id="serviceSearch" type="search" placeholder="サービスを検索..." autocomplete="off"><kbd>SEARCH</kbd>
+    </section>
+    <section class="section" id="services">
+      <div class="section-heading"><div><div class="eyebrow">01 / ACCESS POINTS</div><h2>Services <span>サービス一覧</span></h2></div><p>選択したサービスへアクセス</p></div>
+      <div class="service-grid" id="serviceGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>該当するサービスが見つかりません。</p>
+    </section>
+    <section class="section notices" id="notices">
+      <div class="section-heading"><div><div class="eyebrow">02 / SYSTEM BULLETIN</div><h2>Notice <span>お知らせ</span></h2></div><span class="live-label">LATEST UPDATE</span></div>
+      <div id="noticeList" class="notice-list"></div>
+    </section>
+    <section class="about" id="about"><div class="about-symbol">✧</div><div><div class="eyebrow">03 / ABOUT WARACIA</div><h2>A quiet harbor<br>of knowledge.</h2><p>Waraciaは、トランシルヴァニア大陸を横断する魔導通信網。<br>人々の知識、創作、日々の営みを繋ぎ、記録するために存在する。</p></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="./"><span class="brand-mark">W</span><span>WARACIA<small>MAGICAL COMMUNICATION NETWORK</small></span></a><span>© WARACIA NETWORK PROJECT</span><span>PORTAL BUILD 0.1.0</span></footer>
+</body>
+</html>
