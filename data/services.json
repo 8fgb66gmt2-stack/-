@@ -1,0 +1,8 @@
+[
+  {"code":"01 / SOCIAL","name":"WARACIA POST","description":"短文投稿・タイムライン・リアルタイム交流","icon":"✧","href":"#services"},
+  {"code":"02 / STREAM","name":"WARACIA LIVE","description":"ライブ配信とリアルタイムコメント","icon":"◉","href":"#services"},
+  {"code":"03 / VIDEO","name":"WARACIA TUBE","description":"動画・音楽の投稿と視聴","icon":"▷","href":"#services"},
+  {"code":"04 / COMMUNITY","name":"WARACIA BOARD","description":"匿名掲示板・スレッドコミュニティ","icon":"⌘","href":"#services"},
+  {"code":"05 / CREATIVE","name":"WARACIA GALLERY","description":"イラスト・小説・漫画・ファンワーク","icon":"❖","href":"#services"},
+  {"code":"06 / ARCHIVE","name":"WARACIA ENCYCLOPEDIA","description":"大陸の歴史・学術資料・知識のアーカイブ","icon":"⌑","href":"#services"}
+]
